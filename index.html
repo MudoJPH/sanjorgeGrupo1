@@ -5,17 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Soda San Jorge | Tienda Oficial</title>
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@400;600;700&display=swap"
         rel="stylesheet">
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* --- VARIABLES & RESET --- */
         :root {
             --primary-red: #E30613;
             --primary-dark-red: #B71C1C;
@@ -69,7 +66,6 @@
             outline: none;
         }
 
-        /* --- HEADER & NAV --- */
         .top-bar {
             background: linear-gradient(90deg, #1a1a1a, #333);
             color: var(--white);
@@ -144,7 +140,6 @@
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         }
 
-        /* --- HERO SECTION --- */
         .hero {
             background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('bannersoda.png');
             background-size: cover;
@@ -194,7 +189,6 @@
             box-shadow: 0 8px 25px rgba(198, 40, 40, 0.5);
         }
 
-        /* --- PRODUCTS GRID --- */
         .products-section {
             padding: 80px 5%;
             max-width: 1400px;
@@ -329,7 +323,6 @@
             box-shadow: 0 4px 12px rgba(253, 185, 19, 0.3);
         }
 
-        /* --- CART MODAL --- */
         .cart-modal {
             display: none;
             position: fixed;
@@ -487,170 +480,145 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 12px;
-            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
-            transition: var(--transition);
         }
 
         .btn-whatsapp:hover {
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            transform: translateY(-2px);
+        }
 
-            .cart-item-info h4 {
-                margin: 0 0 5px 0;
-                font-size: 1rem;
-                color: var(--text-dark);
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 2001;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background-color: #333;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: fadeInRight 0.3s ease-out forwards;
+            min-width: 250px;
+        }
+
+        .toast.success {
+            background-color: #e6ffed;
+            color: #28a745;
+            border-left: 5px solid #28a745;
+        }
+
+        .toast.success i {
+            color: #28a745;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
             }
 
-            .cart-item-info small {
-                color: var(--text-gray);
-                font-size: 0.85rem;
-            }
-
-            .remove-btn {
-                color: #ff6b6b;
-                cursor: pointer;
-                font-size: 1rem;
-                margin-left: 15px;
-                padding: 5px;
-                transition: var(--transition);
-                opacity: 0.7;
-            }
-
-            .remove-btn:hover {
+            to {
                 opacity: 1;
-                transform: scale(1.1);
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeOutDown {
+            from {
+                opacity: 1;
+                transform: translateY(0);
             }
 
-            .cart-footer {
-                border-top: 1px solid #eee;
-                padding-top: 25px;
-                margin-top: auto;
+            to {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .cart-content {
+                max-width: 90%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .top-bar {
+                font-size: 0.75rem;
+                padding: 8px 15px;
+            }
+
+            header {
+                padding: 15px 20px;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .btn-cta {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .product-card {
+                width: 100%;
+            }
+
+            .cart-content {
+                max-width: 100%;
+            }
+
+            .cart-header h3 {
+                font-size: 1.2rem;
             }
 
             .total-row {
-                display: flex;
-                justify-content: space-between;
-                font-size: 1.4rem;
-                font-weight: 700;
-                margin-bottom: 25px;
-                color: var(--text-dark);
+                font-size: 1.2rem;
             }
 
             .btn-whatsapp {
-                background: linear-gradient(135deg, #25D366, #128C7E);
-                color: white;
-                width: 100%;
-                padding: 18px;
-                border: none;
-                border-radius: 12px;
-                font-weight: 700;
-                font-size: 1.1rem;
-                cursor: pointer;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                gap: 12px;
-                box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
-                transition: var(--transition);
+                padding: 15px;
+                font-size: 1rem;
             }
-
-            .btn-whatsapp:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
-            }
-
-            /* --- ANIMATIONS --- */
-            @keyframes fadeInDown {
-                from {
-                    opacity: 0;
-                    transform: translateY(-30px);
-                }
-
-                to {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-            }
-
-            @keyframes fadeInUp {
-                from {
-                    opacity: 0;
-                    transform: translateY(30px);
-                }
-
-                to {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-            }
-
-            /* --- RESPONSIVE --- */
-            @media (max-width: 768px) {
-                .hero h1 {
-                    font-size: 2.5rem;
-                }
-
-                .hero {
-                    height: 450px;
-                }
-
-                .cart-content {
-                    width: 100%;
-                    max-width: none;
-                }
-            }
-
-            /* --- TOAST NOTIFICATION --- */
-            .toast-container {
-                position: fixed;
-                bottom: 20px;
-                left: 50%;
-                transform: translateX(-50%);
-                z-index: 3000;
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-            }
-
-            .toast {
-                background-color: #333;
-                color: white;
-                padding: 12px 24px;
-                border-radius: 50px;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                font-size: 0.9rem;
-                opacity: 0;
-                transform: translateY(20px);
-                animation: slideUpFade 0.3s forwards;
-            }
-
-            .toast.success {
-                background-color: var(--text-dark);
-                border-left: 4px solid var(--primary-red);
-            }
-
-            @keyframes slideUpFade {
-                to {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-            }
-
-            @keyframes fadeOutDown {
-                to {
-                    opacity: 0;
-                    transform: translateY(20px);
-                }
-            }
+        }
     </style>
 </head>
 
 <body>
-
-    <div class="top-bar"><i class="fa-solid fa-bullhorn"></i> 10% OFF primera compra | Envío GRATIS > S/ 50</div>
-
+    <div class="top-bar"><i class="fa-solid fa-bullhorn"></i>10% OFF primera compra | Envío GRATIS>S/ 50</div>
     <header>
         <a href="#" class="logo">SAN JORGE</a>
         <div class="cart-icon-container" onclick="toggleCart()">
@@ -658,153 +626,115 @@
             <span id="cart-count" class="cart-count">0</span>
         </div>
     </header>
-
     <section class="hero">
         <h1>Soda San Jorge: Tradición en tu Hogar</h1>
         <p>Compra directo y recíbelo en casa</p>
         <a href="#catalogo" class="btn-cta">VER PRODUCTOS</a>
     </section>
-
     <section id="catalogo" class="products-section">
         <h2 class="section-title">Catálogo Oficial</h2>
         <div class="grid-container">
-
-            <!-- Producto 1 -->
             <div class="product-card">
-                <div class="product-image-container">
-                    <img src="individual.jpeg" alt="Paquete individual">
-                </div>
+                <div class="product-image-container"><img src="individual.jpeg" alt="Paquete individual"></div>
                 <div class="product-info">
                     <h3>Paquete individual</h3>
                     <p>Envase de 40g. Ideal para un snack rápido.</p>
                     <div class="card-footer">
                         <span class="price">S/ 3.00</span>
                         <button class="btn-add" onclick="addToCart('Paquete individual', 3.00)">
-                            <i class="fa-solid fa-plus"></i> AGREGAR
+                            <i class="fa-solid fa-plus"></i>AGREGAR
                         </button>
                     </div>
                 </div>
             </div>
-
-            <!-- Producto 2 -->
             <div class="product-card">
-                <div class="badge-promo">¡1 Gratis!</div>
-                <div class="product-image-container">
-                    <img src="sixpack.jpeg" alt="Sixpack">
-                </div>
+                <div class="badge-promo">¡1 Gratis !</div>
+                <div class="product-image-container"><img src="sixpack.jpeg" alt="Sixpack"></div>
                 <div class="product-info">
                     <h3>Sixpack Familiar</h3>
                     <p>Presentación de 6+1 paquetes individuales (280g).</p>
                     <div class="card-footer">
                         <span class="price">S/ 17.00</span>
                         <button class="btn-add" onclick="addToCart('Sixpack', 17.00)">
-                            <i class="fa-solid fa-plus"></i> AGREGAR
+                            <i class="fa-solid fa-plus"></i>AGREGAR
                         </button>
                     </div>
                 </div>
             </div>
-
-            <!-- Producto 3 -->
             <div class="product-card">
-                <div class="product-image-container">
-                    <img src="caja28.jpeg" alt="Caja">
-                </div>
+                <div class="product-image-container"><img src="caja28.jpeg" alt="Caja"></div>
                 <div class="product-info">
                     <h3>Caja Mayorista</h3>
                     <p>28 paquetes individuales (1120g). Ahorra comprando por caja.</p>
                     <div class="card-footer">
                         <span class="price">S/ 68.00</span>
                         <button class="btn-add" onclick="addToCart('Caja', 68.00)">
-                            <i class="fa-solid fa-plus"></i> AGREGAR
+                            <i class="fa-solid fa-plus"></i>AGREGAR
                         </button>
                     </div>
                 </div>
             </div>
-
-            <!-- Producto 4 -->
             <div class="product-card">
-                <div class="product-image-container">
-                    <img src="https://via.placeholder.com/300?text=Kit+Oficina" alt="Kit Oficina">
-                </div>
+                <div class="product-image-container"><img src="https://via.placeholder.com/300?text=Kit+Oficina"
+                        alt="Kit Oficina"></div>
                 <div class="product-info">
                     <h3>Kit Oficina</h3>
-                    <p>Galletas + Infusión + Frutos secos. El break perfecto.</p>
+                    <p>Galletas+Infusión+Frutos secos. El break perfecto.</p>
                     <div class="card-footer">
                         <span class="price">S/ 32.90</span>
                         <button class="btn-add" onclick="addToCart('Kit Oficina San Jorge', 32.90)">
-                            <i class="fa-solid fa-plus"></i> AGREGAR
+                            <i class="fa-solid fa-plus"></i>AGREGAR
                         </button>
                     </div>
                 </div>
             </div>
-
         </div>
     </section>
-
-    <!-- Cart Modal -->
     <div id="cart-modal" class="cart-modal">
         <div class="cart-content">
             <div class="cart-header">
-                <h3><i class="fa-solid fa-shopping-cart"></i> Tu Carrito</h3>
+                <h3><i class="fa-solid fa-shopping-cart"></i>Tu Carrito</h3>
                 <button class="close-btn" onclick="toggleCart()"><i class="fa-solid fa-times"></i></button>
             </div>
-
             <div id="cart-items" class="cart-items">
                 <p style="text-align:center; margin-top:50px; color:#999;">Tu carrito está vacío.</p>
             </div>
-
             <div class="cart-footer">
-                <div class="total-row">
-                    <span>Total:</span>
-                    <span id="cart-total">S/ 0.00</span>
-                </div>
-                <button class="btn-whatsapp" onclick="checkoutWhatsApp()">
-                    <i class="fa-brands fa-whatsapp"></i> PEDIR POR WHATSAPP
-                </button>
+                <div class="total-row"><span>Total:</span><span id="cart-total">S/ 0.00</span></div>
+                <button class="btn-whatsapp" onclick="checkoutWhatsApp()"><i class="fa-brands fa-whatsapp"></i>PEDIR POR
+                    WHATSAPP</button>
             </div>
         </div>
     </div>
-
-    <!-- Toast Container -->
     <div id="toast-container" class="toast-container"></div>
-
     <script>
-        // 1. Estado del Carrito
-        // Intentar cargar del localStorage, si no existe, iniciar vacío
         let cart = JSON.parse(localStorage.getItem('sanJorgeCart')) || [];
 
-        // Cargar carrito al iniciar
         document.addEventListener('DOMContentLoaded', () => {
             updateCartUI();
         });
 
-        // Helper para guardar
         function saveCart() {
             localStorage.setItem('sanJorgeCart', JSON.stringify(cart));
         }
 
-        // 2. Función para abrir/cerrar carrito
         function toggleCart() {
             const modal = document.getElementById('cart-modal');
             if (modal.classList.contains('active')) {
                 modal.classList.remove('active');
                 setTimeout(() => {
                     modal.style.display = 'none';
-                }, 300); // Esperar a que termine la transición
+                }, 300);
             } else {
                 modal.style.display = 'flex';
-                // Pequeño delay para permitir que el navegador renderice el display:flex antes de añadir la clase active
                 setTimeout(() => {
                     modal.classList.add('active');
                 }, 10);
             }
         }
 
-        // 3. Función Agregar al Carrito
         function addToCart(name, price) {
-            // Verificar si el producto ya existe
             const existingItem = cart.find(item => item.name === name);
-
             if (existingItem) {
                 existingItem.quantity += 1;
             } else {
@@ -814,29 +744,23 @@
                     quantity: 1
                 });
             }
-
             saveCart();
             updateCartUI();
 
-            // Animación visual simple
             const countBadge = document.getElementById('cart-count');
             countBadge.style.transform = 'scale(1.5)';
             setTimeout(() => countBadge.style.transform = 'scale(1)', 200);
 
-            // Mostrar notificación en lugar de abrir el carrito
             showToast(`¡${name} agregado al carrito!`);
         }
 
-        // Función para mostrar Toast
         function showToast(message) {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = 'toast success';
-            toast.innerHTML = `<i class="fa-solid fa-check-circle" style="color: #4CAF50;"></i> ${message}`;
-
+            toast.innerHTML = `<i class="fa-solid fa-check-circle" style="color: #4CAF50;"></i>${message}`;
             container.appendChild(toast);
 
-            // Remover después de 3 segundos
             setTimeout(() => {
                 toast.style.animation = 'fadeOutDown 0.3s forwards';
                 setTimeout(() => {
@@ -845,14 +769,12 @@
             }, 3000);
         }
 
-        // 4. Función Eliminar ítem
         function removeFromCart(index) {
             cart.splice(index, 1);
             saveCart();
             updateCartUI();
         }
 
-        // 5. Actualizar la Interfaz (UI)
         function updateCartUI() {
             const itemsContainer = document.getElementById('cart-items');
             const totalElement = document.getElementById('cart-total');
@@ -881,8 +803,7 @@
                             <strong>S/ ${itemTotal.toFixed(2)}</strong>
                             <span class="remove-btn" onclick="removeFromCart(${index})"><i class="fa-solid fa-trash"></i></span>
                         </div>
-                    </div>
-                `;
+                    </div>`;
                 itemsContainer.innerHTML += html;
             });
 
@@ -890,17 +811,16 @@
             countElement.textContent = totalCount;
         }
 
-        // 6. Generar Enlace de WhatsApp Automático
         function checkoutWhatsApp() {
             if (cart.length === 0) {
                 alert("Agrega productos antes de pedir.");
                 return;
             }
 
-            const phoneNumber = "51999999999"; // Número placeholder
+            const phoneNumber = "51999999999";
             let message = "Hola *Soda San Jorge*, deseo realizar el siguiente pedido:%0A%0A";
-
             let total = 0;
+
             cart.forEach(item => {
                 message += `▪️ ${item.quantity} x ${item.name} (S/ ${(item.price * item.quantity).toFixed(2)})%0A`;
                 total += item.price * item.quantity;
